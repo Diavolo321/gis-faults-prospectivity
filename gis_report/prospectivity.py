@@ -30,10 +30,19 @@ def explain(c, weights, i):
     deficit = max(0., threshold - score[i])
     delta = np.divide(deficit, weights, out=np.full_like(weights, np.nan), where=weights > 0)
     target = c[i] + delta
+    maximum = c.max(axis=0)
+    # A rank can fall in a gap between tied groups.
+    attained = np.full_like(target, np.nan)
+    for j, column in enumerate(c.T):
+        possible = column[column >= target[j]]
+        if possible.size:
+            attained[j] = possible.min()
     return {
+        "maximum": maximum, "next_observed": attained,
+        "max_gain": weights * (maximum - c[i]),
         "score": float(score[i]), "threshold": threshold, "inside": bool(score[i] >= threshold),
         "contribution": c[i] * weights, "closeness": c[i], "required_change": delta,
-        "target": target, "reachable": np.isfinite(target) & (target <= 1),
+        "target": target, "reachable": np.isfinite(attained),
     }
 
 

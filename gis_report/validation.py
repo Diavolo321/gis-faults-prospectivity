@@ -62,19 +62,22 @@ def source_best(image, catchments):
 
 
 def gold_test(score, row, col, shape, catchments):
-    image = raster(ranks(score), row, col, shape)
+    image = raster(score, row, col, shape)
+    thresholds = np.quantile(score, [.9, .8, .7])
     best = source_best(image, catchments)
     covered = np.isfinite(best)
+
+    catchments = [g for g, ok in zip(catchments, covered) if ok]
 
     def measure(shifted):
         v = source_best(shifted, catchments)
         valid = np.isfinite(v)
-        return float((v[valid] >= .9).mean()) if valid.mean() >= .7 else None
+        return float((v[valid] >= thresholds[0]).mean()) if valid.mean() >= .7 else None
 
     null = shift_distribution(image, measure, draws=500)
-    hit = best >= .9
+    hit = best >= thresholds[0]
     return {"records": int(covered.sum()), "top10": int(hit.sum()),
-            "top20": int((best >= .8).sum()), "top30": int((best >= .7).sum()),
+            "top20": int((best >= thresholds[1]).sum()), "top30": int((best >= thresholds[2]).sum()),
             "shift_fraction": float((null >= measure(image)).mean())}, hit[covered]
 
 

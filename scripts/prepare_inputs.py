@@ -79,6 +79,10 @@ def export(workspace, destination):
     save(destination, "adjacent", row=rows, col=cols, shape=adjacent.shape, selection=~main,
          field_row=r, field_col=c, magnetic=fields["mag"], gravity=fields["grav"],
          dykes=adj_io.read_prop(adjacent, "dayki_all_dist") == 0)
+    layers = ("fazii_dist", "kory_dist", "paleo_dist", "NW_razl", "NE_razl", "dayki_all_dist")
+    save(destination, "adj_check",
+         distances=np.column_stack([adj_io.read_prop(adjacent, k)[rows, cols] for k in layers]),
+         score=-adj_io.read_prop(adjacent, "by_crt")[rows, cols])
     save(destination, "adjacent_reference",
          zone_nw=adj_io.read_prop(adjacent, "NW_razl")[rows, cols] == 0,
          zone_ne=adj_io.read_prop(adjacent, "NE_razl")[rows, cols] == 0)

@@ -243,6 +243,7 @@ def audit_pine(inputs, out):
     for name, values in (("geology", c), ("geology_nw", np.column_stack((c, nw)))):
         score = values @ P.ensemble(assemble(values, a)[0])
         score += np.random.default_rng(1).random(len(score)) * 1e-9
+        np.save(out / f"pine_{name}.npy", score)
         hit = int(top_decile(score)[chosen].sum())
         rows.append({"variant": name, "uau_cells": len(chosen), "top10": hit, "fraction": hit / len(chosen)})
         print(f"Pine Creek: {name}, U–Au {hit}/{len(chosen)}", flush=True)
