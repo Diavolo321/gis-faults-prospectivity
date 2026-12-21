@@ -1,0 +1,7 @@
+center,concentration,stable,both,in_top
+ensemble,10,652,0,652
+ensemble,30,1037,0,1037
+ensemble,100,1376,0,1376
+equal,10,639,0,639
+equal,30,1024,0,1024
+equal,100,1371,0,1371
