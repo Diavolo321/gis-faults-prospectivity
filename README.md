@@ -23,6 +23,7 @@ py -m ggk200 --scan путь\к\r-48-xixiigeologicheskayakarta.tif
 
 - Геологическая карта СССР масштаба 1 : 200 000, Анабарская серия, лист R-48-XI,XII (р. Балыга-Суох). Авторы Ю. П. Куликов, В. Г. Втюрин, В. М. Голубев, редактор Б. Г. Лопатин. Ленинград, ВСЕГЕИ, 1985.
 - Compilation of geophysical data in the broader Pine Creek region, Northern Territory. Digital Information Package DIP046. Northern Territory Geological Survey, 2026. https://geoscience.nt.gov.au/web/handle/1/94621. Лицензия [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), © Northern Territory of Australia (Northern Territory Geological Survey).
+- Wyborn L. A. I., Ratajkoski M., Thost D. Pine Creek Metallogenic GIS package 1:500 000 scale (ON47), version 1.2. Australian Geological Survey Organisation, 1998. https://pid.geoscience.gov.au/dataset/ga/21913. Разломы с азимутом простирания, геологические слои и рудопроявления района Pine Creek. Лицензия [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), © Commonwealth of Australia (Geoscience Australia).
 
 ## Расчёт для главы 4 отчёта
 
