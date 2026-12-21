@@ -3,3 +3,5 @@ __pycache__/
 .venv/
 /data/
 /out/
+/ggk200/work/
+/ggk200/inputs/*.tif
