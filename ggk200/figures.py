@@ -171,7 +171,8 @@ def r5():
     b.axvline(0.9, color=INK, lw=0.8, ls=(0, (3, 2)))
     b.set_xlim(0, 1); b.xaxis.set_major_formatter(COMMA)
     b.set_xlabel("наибольшая частота преобладания слоя", fontsize=7.5); b.set_ylabel("число ячеек", fontsize=7.5)
-    b.spines[["top", "right"]].set_visible(False); b.legend(frameon=False, fontsize=6.8, loc="upper right")
+    b.set_ylim(0, bottom.max() * 1.08)
+    b.spines[["top", "right"]].set_visible(False); b.legend(frameon=False, fontsize=6.8, loc="upper left")
     save(fig, "r5")
 
 
